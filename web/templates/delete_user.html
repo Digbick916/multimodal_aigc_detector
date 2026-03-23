@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>删除用户 - 政府管理系统</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .card {
+            background: white;
+            max-width: 400px;
+            width: 100%;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        h2 {
+            margin-top: 0;
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        input {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid #ccc;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        button {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 0.8rem;
+        }
+        button:hover {
+            background-color: #c82333;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+            text-align: center;
+            display: inline-block;
+            text-decoration: none;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        .flash-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 0.6rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #f5c6cb;
+            font-size: 0.9rem;
+        }
+        hr {
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>🗑️ 删除用户</h2>
+    <p class="text-muted" style="margin-bottom: 1.2rem;">输入用户名永久删除该账户，操作不可逆。</p>
+
+    <!-- Flash 消息显示 -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for msg in messages %}
+                <div class="flash-message">{{ msg }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <label for="name">用户名</label>
+        <input type="text" id="name" name="name" placeholder="例如: zhangsan" required autofocus>
+        <button type="submit">确认删除</button>
+    </form>
+
+    <hr>
+    <!-- 引导至 We_all_know.html（管理主页） -->
+    <a href="{{ url_for('government.gov') }}" class="btn-secondary" style="display: inline-block; text-align: center; text-decoration: none; color: white; padding: 0.6rem; border-radius: 2rem;">← 返回管理面板</a>
+</div>
+</body>
+</html>

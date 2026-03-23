@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>首页</title>
+</head>
+<body>
+    <h1>首页</h1>
+
+    <h2>用户信息</h2>
+    {% if user_info %}
+        <p>用户名: {{ user_info.user_name }}</p>
+    {% else %}
+        <p>未登录</p>
+    {% endif %}
+
+    <h2>功能链接</h2>
+    <ul>
+        <li><a href="{{ url_for('task.submit') }}">提交任务</a></li>
+        <li><a href="{{ url_for('task.find') }}">查找任务</a></li>
+    </ul>
+
+    <p><a href="{{ url_for('account.logout') }}">退出登录</a></p>
+</body>
+</html>

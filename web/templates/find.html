@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>查询结果展示</title>
+</head>
+<body>
+  <h1>成功结果</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>编号</th>
+        <th>输入信息</th>
+        <th>输出内容</th>
+        <th>结果概率</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for item in result_task %}
+    <tr>
+      <td>{{item.编号}}</td>
+      <td>{{item.输入信息}}</td>
+      <td>{{item.输出内容}}</td>
+      <td>{{item.结果概率}}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <h1>失败结果</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>编号</th>
+        <th>token</th>
+        <th>错误信息</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for item in result_task_error %}
+    <tr>
+      <td>{{item.编号}}</td>
+      <td>{{item.token}}</td>
+      <td>{{item.错误信息}}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

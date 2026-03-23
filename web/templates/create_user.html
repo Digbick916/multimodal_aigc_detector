@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>创建用户</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 2rem;
+        }
+        .card {
+            background: white;
+            max-width: 400px;
+            width: 100%;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        h2 {
+            margin-top: 0;
+            font-weight: 500;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        input, select {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid #ccc;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 0.6rem;
+            border-radius: 2rem;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 0.8rem;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+            text-align: center;
+            display: inline-block;
+            text-decoration: none;
+            width: 100%;
+            padding: 0.6rem;
+            border-radius: 2rem;
+            color: white;
+            box-sizing: border-box;
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        .flash-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 0.6rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #f5c6cb;
+            font-size: 0.9rem;
+        }
+        .flash-success {
+            background-color: #d4edda;
+            color: #155724;
+            border-left-color: #c3e6cb;
+        }
+        hr {
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>➕ 创建新用户</h2>
+
+    <!-- Flash 消息显示 -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, msg in messages %}
+                <div class="flash-message {% if category == 'success' %}flash-success{% endif %}">
+                    {{ msg }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <label for="name">用户名</label>
+        <input type="text" id="name" name="name" placeholder="请输入用户名" required autofocus>
+
+        <label for="user_type">用户类型</label>
+        <select id="user_type" name="user_type" required>
+            <option value="">请选择用户类型</option>
+            <option value="0">普通用户</option>
+            <option value="1">管理员</option>
+        </select>
+
+        <button type="submit">创建用户</button>
+    </form>
+
+    <hr>
+    <a href="{{ url_for('government.gov') }}" class="btn-secondary">← 返回主页</a>
+</div>
+</body>
+</html>

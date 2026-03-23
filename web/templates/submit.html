@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>测试提交</h2>
+
+    <!-- 显示所有Flash消息 -->
+    {% for message in get_flashed_messages() %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    <!-- 成功消息 -->
+    {% if status == 1 %}
+        <p>✅ 成功！任务ID: {{ task_id }}</p>
+    {% endif %}
+
+    <form method="POST" action="/index/submit" enctype="multipart/form-data">
+        <p>文本内容:</p>
+        <textarea name="输入内容" rows="3" cols="40"></textarea>
+
+        <p>或上传文件:</p>
+        <input type="file" name="file">
+
+        <br><br>
+        <input type="submit" value="提交">
+    </form>
+</body>
+</html>

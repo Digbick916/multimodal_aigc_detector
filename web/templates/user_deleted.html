@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>删除成功 - 政府管理系统</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .card {
+            background: white;
+            max-width: 400px;
+            width: 100%;
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        h2 {
+            margin-top: 0;
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+        .success-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #28a745;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 2rem;
+            margin-top: 1rem;
+        }
+        .btn:hover {
+            background-color: #218838;
+        }
+        .text-muted {
+            color: #6c757d;
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="success-icon">✓</div>
+    <h2>删除成功</h2>
+    <p>用户 <strong>{{ deleted_username }}</strong> 已被永久删除。</p>
+    <p class="text-muted">操作已完成，可继续管理其他用户。</p>
+    <a href="{{ url_for('government.gov') }}" class="btn">返回管理面板</a>
+</div>
+</body>
+</html>

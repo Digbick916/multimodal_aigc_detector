@@ -1,0 +1,43 @@
+# 数据路径
+data:
+  real_dir: "./voice/flac/real"    # 真实语音路径
+  tts_dir: "./voice/flac/tts"      # tts语音路径
+  test_audio: "./test.wav"   # 测试文件路径
+
+# 音频参数
+audio:
+  sample_rate: 16000
+  duration: 4.0              # 统一音频长度（秒），过长则裁剪，过短则补零
+
+# LFCC特征参数
+features:
+  n_fft: 1024
+  win_length: 400            # 25ms @16kHz
+  hop_length: 160            # 10ms @16kHz
+  n_lfcc: 60                 # 提取的LFCC维度
+  apply_delta: true          # 是否使用一阶、二阶差分
+  apply_cmvn: true           # 是否应用倒谱均值方差归一化
+
+# 模型参数
+model:
+  num_classes: 2
+  channels: [32, 64, 128] # 卷积层通道数
+  kernel_sizes: [5, 5, 5]    # 卷积核大小
+  strides: [2, 2, 2]         # 步长
+  dropout_rate: 0.3
+  hidden_dim: 256
+
+# 训练参数
+training:
+  batch_size: 32
+  epochs: 50
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  patience: 10               # 早停耐心值
+
+device: "cuda"
+save_dir: "./voice_models"
+model_name: "lcnn_best.pth"
